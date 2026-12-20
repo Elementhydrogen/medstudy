@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="MedStudy" />
+  <meta name="theme-color" content="#f5f2ec" />
+  <title>MedStudy · 个人备考背诵</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/static/icon-180.png" />
+  <link rel="icon" type="image/svg+xml" href="/static/icon.svg" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="stylesheet" href="/static/redwood-theme.css?v=20261218-nm4" />
+</head>
+<body>
+  <!-- 登录锁屏 -->
+  <div id="auth-screen" class="auth-screen hidden">
+    <div class="auth-card">
+      <div class="auth-logo">M</div>
+      <h1>MedStudy</h1>
+      <p class="muted">个人医学备考 · 单词 / 解剖 / 政治 / 生理</p>
+      <form id="login-form" class="auth-form">
+        <input
+          id="login-username"
+          type="text"
+          placeholder="输入账号"
+          autocomplete="username"
+          autocapitalize="none"
+          required
+        />
+        <input
+          id="login-password"
+          type="password"
+          placeholder="输入访问密码"
+          autocomplete="current-password"
+          required
+        />
+        <button type="submit" class="btn btn-primary btn-block">解锁进入</button>
+      </form>
+      <p id="login-error" class="error-text hidden"></p>
+    </div>
+  </div>
+
+  <!-- 主应用 -->
+  <div id="app-shell" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span id="topbar-title">今日复习</span>
+        </div>
+        <div id="topbar-actions" class="topbar-actions"></div>
+      </div>
+    </header>
+
+    <main id="main-content" class="main-content">
+      <!-- 1. 首页 -->
+      <section id="view-home" class="view active"></section>
+
+      <!-- 2. 学习页 -->
+      <section id="view-study" class="view"></section>
+
+      <!-- 3. 题库与导入 -->
+      <section id="view-bank" class="view"></section>
+
+      <!-- 4. 个人单词池 -->
+      <section id="view-pool" class="view"></section>
+
+      <!-- 5. 今日单词阅读 -->
+      <section id="view-reading" class="view"></section>
+
+      <!-- 6. 设置 -->
+      <section id="view-settings" class="view"></section>
+    </main>
+
+    <!-- 底部导航栏 (学习页时可隐藏) -->
+    <nav id="bottom-nav" class="bottom-nav">
+      <button class="nav-item active" data-tab="home">
+        <span class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+          </svg>
+        </span>
+        <span class="nav-label">复习</span>
+      </button>
+      <button class="nav-item" data-tab="bank">
+        <span class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+          </svg>
+        </span>
+        <span class="nav-label">题库</span>
+      </button>
+      <button class="nav-item" data-tab="pool">
+        <span class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+        </span>
+        <span class="nav-label">词池</span>
+      </button>
+      <button class="nav-item" data-tab="settings">
+        <span class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="21" y1="4" x2="14" y2="4" />
+            <line x1="10" y1="4" x2="3" y2="4" />
+            <line x1="21" y1="12" x2="12" y2="12" />
+            <line x1="8" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="20" x2="16" y2="20" />
+            <line x1="12" y1="20" x2="3" y2="20" />
+            <line x1="14" y1="2" x2="14" y2="6" />
+            <line x1="8" y1="10" x2="8" y2="14" />
+            <line x1="16" y1="18" x2="16" y2="22" />
+          </svg>
+        </span>
+        <span class="nav-label">设置</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 图片放大模态框 -->
+  <div id="img-modal" class="img-modal hidden">
+    <img id="img-modal-src" src="" alt="解剖图预览" />
+    <span class="img-modal-tip">轻触任意位置关闭</span>
+  </div>
+
+  <!-- Toast 提示 -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/static/app.js?v=20261218-nm4"></script>
+  <script src="/static/redwood-theme.js?v=20261218-nm3"></script>
+</body>
+</html>
